@@ -1,0 +1,40 @@
+{
+  "node": "master-01.example.com",
+  "cluster": "api.example.com",
+  "context": "admin",
+  "image": "quay.io/cloud-bulldozer/etcd-perf",
+  "started": "2026-12-15T09:45:25",
+  "duration_s": 63.1,
+  "exit_code": 0,
+  "fsync_p99_ns": 41216,
+  "threshold_ns": 10000000,
+  "verdict": "PASS",
+  "params": {
+    "rw": "write",
+    "ioengine": "sync",
+    "fdatasync": "1",
+    "directory": "/var/lib/etcd",
+    "size": "100m",
+    "bs": "8000",
+    "fio version": "fio-3.35",
+    "time": "Tue Dec 15 15:46:26 2026",
+    "timestamp": "1797349586"
+  },
+  "stats": {
+    "iops": 15880.735321,
+    "bw_kibs": 124068,
+    "clat": {
+      "p99": 44.8,
+      "p99.9": 77.312,
+      "p99.99": 436.224,
+      "mean_us": 30.76871678
+    },
+    "fsync": {
+      "p99": 41.216,
+      "p99.9": 63.232,
+      "p99.99": 117.248,
+      "mean_us": 30.578908624
+    }
+  },
+  "verdict_line": "INFO: 99th percentile of the fsync is within the recommended threshold: - 10 ms, the disk can be used to host etcd"
+}
