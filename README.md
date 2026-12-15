@@ -19,6 +19,10 @@ create pods on master nodes (e.g. `cluster-admin`), and Python 3 on the
 workstation running the script.
 
 ```bash
+# get the script
+git clone https://github.com/syangsao/openshift_etcd_fio.git
+cd openshift_etcd_fio
+
 # run against a master node (omit the node to auto-pick one)
 ./fio_etcd_test.py --context admin control01.example.com
 ```
