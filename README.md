@@ -12,6 +12,22 @@ logs, web-console alerts, and eventually cluster instability.
 This repo packages the KB’s manual procedure into one script that runs the
 test, parses the results, prints a verdict, and archives everything.
 
+## Quick start
+
+Prerequisites: `oc` logged into an OpenShift 4.x cluster with permission to
+create pods on master nodes (e.g. `cluster-admin`), and Python 3 on the
+workstation running the script.
+
+```bash
+# run against a master node (omit the node to auto-pick one)
+./fio_etcd_test.py --context admin control01.example.com
+```
+
+Takes about a minute and prints a color-coded verdict; exit code `0` means
+the disk meets etcd’s requirement (fsync p99 < 10 ms). More detail:
+[Usage](#usage) · [Example output](#example-output) ·
+[Interpreting the results](#interpreting-the-results)
+
 ## What the test does
 
 1. `oc debug node/<master>` creates a privileged debug pod on the target master.
