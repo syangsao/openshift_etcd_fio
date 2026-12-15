@@ -155,9 +155,28 @@ Sample run against a 3-master OCP 4.20 cluster (hostnames sanitized, exit code 0
 
   Both should stay comfortably below `0.01` (seconds).
 
+## Comparing runs
+
+`compare_results.py` parses every artifact in `results/` — raw logs plus
+their JSON summaries — and prints one row per run in chronological order:
+when, node, IOPS, write/read bandwidth, clat & fsync p99, and verdict,
+with the fsync-p99 spread across runs underneath.
+
+```bash
+./compare_results.py                     # scan ./results
+./compare_results.py --dir path         # a different directory
+./compare_results.py run1.log run2.log  # specific files
+./compare_results.py --markdown         # GitHub-flavored table
+```
+
+Exit codes mirror the test script: `0` all runs passed, `1` any WARN,
+`2` nothing parsable found. It lives next to `fio_etcd_test.py` and
+reuses its parser, so both tools interpret results identically.
+
 ## Repository layout
 
 ```text
 fio_etcd_test.py         the automation script
-results/                 example run artifacts (raw log + JSON summary)
+compare_results.py        run-to-run comparison table
+results/                  example run artifacts (raw log + JSON summary)
 ```
