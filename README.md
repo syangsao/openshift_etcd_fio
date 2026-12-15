@@ -24,7 +24,7 @@ git clone https://github.com/syangsao/openshift_etcd_fio.git
 cd openshift_etcd_fio
 
 # run against a master node (omit the node to auto-pick one)
-./fio_etcd_test.py --context admin control01.example.com
+./fio_etcd_test.py --context admin <your-master-node>
 ```
 
 Takes about a minute and prints a color-coded verdict; exit code `0` means
@@ -63,10 +63,10 @@ the disk meets etcd’s requirement (fsync p99 < 10 ms). More detail:
 ./fio_etcd_test.py
 
 # specific node and context
-./fio_etcd_test.py --context admin control01.example.com
+./fio_etcd_test.py --context admin <your-master-node>
 
 # longer timeout, no live streaming of container output
-./fio_etcd_test.py --timeout 600 --quiet control02.example.com
+./fio_etcd_test.py --timeout 600 --quiet <your-master-node>
 
 # re-render a previously captured log without touching the cluster
 ./fio_etcd_test.py --replay results/fio-etcd-master-01.example.com-20261215-094525.log
