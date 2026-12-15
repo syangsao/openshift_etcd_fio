@@ -110,7 +110,9 @@ Sample run against a 3-master OCP 4.20 cluster (hostnames sanitized, exit code 0
   rw=write, ioengine=sync, fdatasync=1, size=100m, bs=8000,
   directory=/var/lib/etcd, fio fio-3.35
 ├────────────────────────────  Results  ───────────────────────────┤
-  IOPS          15881  (124068 KiB/s)
+  IOPS          15881
+  Read BW       0 Mbps
+  Write BW      1016 Mbps (121 MiB/s)
   clat          avg 30.77 µs  p99 44.80 µs  p99.9 77.31 µs  p99.99 436.22 µs
   fsync         avg 30.58 µs  p99 41.22 µs  p99.9 63.23 µs  p99.99 117.25 µs
   fsync p99     41.22 µs  ≤ 10 ms

@@ -206,13 +206,21 @@ def parse_report(text):
             if isinstance(val, dict) and "iops" in val and "bw" in val:
                 stats["iops"] = val.get("iops")
                 stats["bw_kibs"] = val.get("bw")
+                stats["bw_bytes"] = val.get("bw_bytes")
                 break
         if "iops" not in stats:
             for path, val in dig(biggest, "read"):
                 if isinstance(val, dict) and val.get("iops"):
                     stats["iops"] = val.get("iops")
                     stats["bw_kibs"] = val.get("bw")
+                    stats["bw_bytes"] = val.get("bw_bytes")
                     break
+        # Read bandwidth (zero for the KB's write-only job, but report it)
+        for path, val in dig(biggest, "read"):
+            if isinstance(val, dict) and "bw" in val and "iops" in val:
+                stats["read_bw_kibs"] = val.get("bw")
+                stats["read_bw_bytes"] = val.get("bw_bytes")
+                break
 
         # Latency percentiles: collect every *percentile* dict, classify by path
         lat_dicts = []
@@ -397,8 +405,24 @@ def render(report, meta, st):
     out.append(st.blue(rule("\u251c", "\u2524", title=" Results ")))
     s = report["stats"]
     if s.get("iops") is not None:
-        bw = f"  ({s['bw_kibs']:.0f} KiB/s)" if s.get("bw_kibs") is not None else ""
-        out.append(row("IOPS", f"{s['iops']:.0f}{bw}"))
+        out.append(row("IOPS", f"{s['iops']:.0f}"))
+
+    def fmt_bw(bytes_per_s, kibs_per_s):
+        """Bandwidth in Mbps, with MiB/s alongside to avoid ambiguity."""
+        if bytes_per_s:
+            return (f"{bytes_per_s * 8 / 1e6:.0f} Mbps "
+                    f"({bytes_per_s / 1_048_576:.0f} MiB/s)")
+        if kibs_per_s is not None:
+            return f"{kibs_per_s * 8 / 1024:.0f} Mbps"
+        return None
+
+    rd = fmt_bw(s.get("read_bw_bytes"), s.get("read_bw_kibs"))
+    wr = fmt_bw(s.get("bw_bytes"), s.get("bw_kibs"))
+    if rd is not None:
+        out.append(row("Read BW", rd))
+    if wr is not None:
+        out.append(row("Write BW", wr))
+
     def lat_row(label, bucket):
         cells = []
         for key, name in (("mean_us", "avg"), ("p99", "p99"),
